@@ -9,7 +9,7 @@ import (
 	"os"
 	"time"
 
-	_ "github.com/easydev-org/easy-registry-httpcache" // registers "httpcache"
+	_ "github.com/easydev-org/easy-registry-httpcache" // registers the plain-HTTP package trees
 	"github.com/easydev-org/easy-registry/core/server"
 )
 
@@ -20,7 +20,7 @@ func main() {
 	proxy := flag.String("upstream-proxy", os.Getenv("HTTPS_PROXY"), "HTTP proxy for upstream fetches")
 	flag.Parse()
 	if err := server.Serve(server.Options{
-		Listen: *listen, DataDir: *data, Protocols: []string{"httpcache"},
+		Listen: *listen, DataDir: *data, Protocols: []string{"hackage", "cran", "cpan", "luarocks", "juliapkg", "opam", "stackage", "bazel", "jenkins", "aur"},
 		SelfBase: *selfBase, UpstreamProxy: *proxy, GCInterval: time.Hour, GCGrace: time.Hour,
 	}); err != nil {
 		log.Fatal(err)
